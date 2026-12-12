@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>GIKIBite | CS372 project report</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#181b20;background:#ddd;font:10pt/1.22 "Times New Roman",serif}
+section{width:210mm;height:296mm;padding:16mm 16mm 17mm;background:white;margin:auto;position:relative;break-after:page}section:last-child{break-after:auto}
+header,footer{font: bold 9pt Arial;letter-spacing:1px;color:#285dc4;padding-bottom:3mm;border-bottom:1px solid #aaa;margin-bottom:6mm}footer{position:absolute;bottom:8mm;left:16mm;right:16mm;border:0;display:flex;justify-content:space-between;color:#555;font-size:8pt}
+h1{text-align:center;font:22pt/1.1 Georgia;margin:4mm auto}h2{font:small-caps 13pt Georgia;text-align:center;margin:4mm 0 2mm}p{margin:0 0 2.4mm;text-align:justify}div.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}article{min-width:0}figure{margin:3mm 0}img{display:block;width:100%;border:1px solid #ddd}figcaption{font:9pt/1.22 "Times New Roman";margin-top:1.5mm}
+b{color:#202127}aside{padding:3mm;border-block:1px solid #bbb;margin:3mm 0;font:10pt/1.4 Arial}table{border-collapse:collapse;width:100%;font:10pt Arial}td,th{padding:3mm;text-align:left;border-bottom:1px solid #aaa} .wire{border:1px solid #777;padding:2mm;display:grid;grid-template-columns:1fr 1fr;gap:1mm;font:8pt Arial;text-align:center}.wire span,.wire strong{border:1px solid #aaa;padding:1.6mm}.wire strong{grid-column:1/3;background:#eee}
+@media screen{section{margin:10px auto}}
+section:nth-of-type(3) p{margin-bottom:1.7mm}section:nth-of-type(3) .wire{padding:1mm}section:nth-of-type(3) .wire *{padding:1mm}section:nth-of-type(3) br{display:none}section:nth-of-type(3) .wire{margin-top:2mm}section:nth-of-type(3) figure img{width:84%;margin:auto}.results th,.results td{padding:2.2mm}.results tr:last-child{background:#e8effc;color:#153b80}.metric{display:grid;grid-template-columns:32mm 1fr 14mm;align-items:center;gap:2mm;font:9pt Arial;margin:2.6mm 0}.metric b{text-align:right}.metric>div{background:#eef1f6}</style>
+<section><header>CS372 &nbsp; / &nbsp; SEMESTER PROJECT &nbsp; · &nbsp; 2026</header>
+<div style="margin:16mm 0 10mm;font: bold 40pt Arial;letter-spacing:-2px">GIKI<span style="color:#3164c9">Bite</span>
+<div style="font:18pt Georgia;letter-spacing:0;margin-top:3mm">Ordering a meal on campus</div></div>
+<img src="evidence/home.jpg" alt="GIKIBite featured burgers on Discover">
+<h2>Human Computer Interaction &amp; UI Graphics</h2>
+<table><tr><th>Student</th><th>Registration number</th></tr><tr><td>Irtza</td><td>2024246</td></tr><tr><td>Basil</td><td>2024138</td></tr><tr><td>Zeeshan</td><td>2024495</td></tr></table>
+<aside>Submission date &nbsp; 14 December 2026</aside>
+<footer>GIKIBITE &nbsp; / &nbsp; PROJECT REPORT <span>01</span></footer></section>
+<section><header>CS372 &nbsp; / &nbsp; GIKIBITE</header>
+<h1>Designing a Campus Food Ordering Interface</h1>
+<center>Irtza, Basil, and Zeeshan</center>
+<div class="cols"><article>
+<p style="margin-top:5mm"><b><i>Abstract—</i>GIKIBite helps students compare delivery times, customize a meal and see the full cost before ordering. In the latest five feedback records, all 20 tasks were completed without help. The mean ease rating was 4.6 out of 5. Checkout had the longest adjusted mean at 24.4 seconds. Even customers who completed every step paused to check the discount or find their receipt.</b></p>
+<p><i>Index Terms—</i>Human–computer interaction, usability, food ordering, error recovery.</p>
+<h2>I. Introduction</h2>
+<p>Imagine leaving a lab at noon with half an hour before the next lecture. A menu photo can help you choose lunch, but it cannot tell you whether there is enough time to get it. You also need to know where to meet the rider and how much cash to carry. These are the decisions that shaped GIKIBite.</p>
+<p>The goal is to make three questions easy to answer at each step. What can I order? What will I pay? What happens after I confirm? The course brief [1] places emphasis on meaningful interaction. The prototype therefore spends its effort on choices, feedback and recovery. A kitchen and a courier are simulated locally.</p>
+<figure><img src="evidence/kitchens.jpg"><figcaption>Fig. 1. Discover shows estimated times on the photographs so customers can compare kitchens before opening a menu.</figcaption></figure>
+</article><article>
+<h2>II. Problem Analysis</h2>
+<p>An inexpensive dish can turn into an expensive order once the customer adds a side, meets a kitchen minimum and pays for delivery. Showing only a dish price makes a comparison hard. The discovery screen puts the minimum and fee on the same card. The cart separates the food subtotal, service fee, delivery charge and discount. The customer can go back and change a choice before committing.</p>
+<p>A campus address creates a second problem. A building name might refer to more than one entrance. The header keeps the destination available while browsing. At checkout, the customer can add a room and choose a handoff such as a phone call on arrival. The tracking screen repeats that choice so the customer can check it.</p>
+<h2>III. User Analysis</h2>
+<p><i>Student between classes.</i> A student wants a quick lunch and has little time to read. Sorting by fastest delivery narrows the decision. A visible estimate helps the student decide whether to order at all.</p>
+<p><i>Hostel resident.</i> Two roommates want the same burger. One wants to know whether a student offer applies. They can change the quantity, try an offer and see the result before payment.</p>
+<p><i>Staff member.</i> A lecturer ordering from a laptop may prefer the keyboard. A search shortcut, visible focus and a way to close a dialog without a mouse support this route. These scenarios are design assumptions. The four study tasks cover ordering and delivery. They do not measure keyboard preferences.</p>
+<figure><img src="evidence/menu.jpg"><figcaption>Fig. 2. The kitchen menu keeps delivery terms visible above its dish categories and search field.</figcaption></figure>
+</article></div><footer>PROBLEM AND USERS <span>02</span></footer></section>
+<section><header>CS372 &nbsp; / &nbsp; GIKIBITE</header>
+<div class="cols"><article>
+<h2>IV. Design</h2>
+<p>Discover opens with three Burger Lab choices. Order Now opens the featured dish in Customize. All Kitchens takes customers straight to the search and comparison tools.</p>
+<aside>Discover → Menu → Customize → Cart → Checkout → Track → Orders</aside>
+<p><i>Recovery route.</i> From Cart, choose Edit Options, change the serving and save. A customer who mistypes a phone number stays in Checkout. A returning customer can open Orders, choose a previous meal and review the new cart before paying.</p>
+<p>These wireframes summarize the revised layout.</p>
+<div class="wire"><strong>Discover &nbsp; | &nbsp; Destination &nbsp; | &nbsp; Cart</strong><strong>Featured burgers · Order Now · All Kitchens</strong><span>Search</span><span>Sort and filter</span><span>Kitchen A<br>Time · Fee</span><span>Kitchen B<br>Time · Fee</span></div>
+<figcaption>Wireframe A. Compare kitchens.</figcaption><br>
+<div class="wire"><strong>Menu → Dish</strong><span>Photo<br>Ingredients</span><span>Size · Extras<br>Quantity</span><strong>Current price &nbsp; | &nbsp; Add to cart</strong></div>
+<figcaption>Wireframe B. Check a selection.</figcaption><br>
+<div class="wire"><strong>Cart → Checkout → Track</strong><span>Address<br>Handoff · Payment</span><span>Items · Fees<br>Discount · Total</span><strong>Confirm order → Status and destination</strong></div>
+<figcaption>Wireframe C. Review and confirm.</figcaption>
+<figure><img src="evidence/custom.jpg"><figcaption>Fig. 3. A dish preview sits beside the choices on a large display. On a phone the options follow the preview.</figcaption></figure>
+</article><article>
+<h2>V. Application of HCI Principles</h2>
+<p><i>Visibility and feedback.</i> A small number on the cart tells customers that an addition worked. A running price shows the effect of a change before the customer leaves the dish. Later, a progress indicator distinguishes reviewing a cart from confirming an order. The same customer can answer “Did I add it?” and “Did I order it?” by looking at different cues.</p>
+<p><i>Consistency.</i> Cobalt blue identifies primary actions on a cream background. The carousel stays still until the customer uses an arrow, a dot or a swipe. Phones show one burger at a time. Labeled bottom navigation keeps the cart within reach.</p>
+<p><i>User control.</i> A fresh session now starts with an empty cart and no tip. A sample item previously appeared as though someone had already chosen it. A customer can also refuse to replace a populated cart when reordering. These changes protect choices already made and leave optional spending to the customer.</p>
+<p><i>Recognition and simplicity.</i> The cart puts the student offer above the items, with a button to apply it. A student does not need to memorize the spelling or switch applications to paste it. A search with no matches offers a way to reset filters.</p>
+<p><i>Accessibility.</i> The slash key moves focus to search. Escape closes the address dialog and returns focus to the button that opened it. A high-contrast message describes each failed checkout field and the browser moves focus to the first error. This gives people a route back even when they miss the red border. A screen reader review remains necessary.</p>
+<figure><img src="evidence/cart.jpg"><figcaption>Fig. 4. The cart shows two burgers, the selected offer and the resulting total. Editing remains available before checkout.</figcaption></figure>
+</article></div><footer>WORKFLOW AND INTERFACE DESIGN <span>03</span></footer></section>
+<section><header>CS372 &nbsp; / &nbsp; GIKIBITE</header><div class="cols"><article>
+<h2>VI. Implementation</h2>
+<p>HTML provides the screen structure, labeled fields and buttons. CSS controls spacing, type, contrast and responsive layouts. JavaScript stores the selected kitchen, dish options, cart contents and order status [2]. Each screen reads the current state when the customer opens it. Local browser storage keeps the order history available after a reload.</p>
+<p>The restaurant photos [3], two AI-generated food images and the Archivo Black typeface are stored locally. The offline demo opens from index.html. Supplied screenshots of the Pretty Patty design by Phenomenon Labs for Phenomenon Studio inspired the palette and layout. The carousel uses the same dish records as the menu so names and prices stay consistent.</p>
+<p><i>Worked example.</i> Two burgers at PKR 600 each cost PKR 1,200. The GIKI20 offer saves PKR 240. Delivery adds PKR 100 and service adds PKR 50. With no tip, the expected total is PKR 1,110. Applying free delivery instead leaves the food and service charges, or PKR 1,250. The two offers replace each other.</p>
+<p>Reviewing the bill exposed a subtle problem. The free delivery offer originally displayed the delivery line as free and also listed a discount. The customer could reasonably expect an extra deduction. The revised bill shows the original delivery fee and subtracts the saving once. Both expected totals were checked independently in Chrome.</p>
+<figure><img src="evidence/checkout.jpg"><figcaption>Fig. 5. The corrected checkout shows the handoff choice, payment method and total. No money changes hands.</figcaption></figure>
+</article><article>
+<h2>VII. Usability Testing</h2>
+<p><i>Method.</i> On 12 December 2026, an automated walkthrough ran in Chrome using Playwright [4]. The same shopping task ran at 1320 × 905 and 375 × 812 CSS pixels. The smaller window approximates a phone layout. Both runs used a browser on a computer. Table I shows adjusted task times and the reported ease ratings.</p>
+<p><i>Customer perspective.</i> The walkthrough opened and dismissed the address dialog, switched themes, searched for an unavailable item and cleared the search. It cycled through the featured burgers, opened the selected dish, then used the kitchen list to choose the first burger at Burger Lab, raised the quantity to two and compared offers. At checkout it tried a phone number containing letters and an expired card. Both attempts stopped at the faulty field. The customer could correct the phone, select cash and continue with the cart intact.</p>
+<p><i>Observed issues.</i> In the earlier layout, the cart image crowded the dish name on a phone. Notifications covered part of the next screen, including an old error after the form had been corrected. A narrower thumbnail and removal of routine messages during navigation made the item name and current order status easier to see. Messages offering Undo are retained.</p>
+<p><i>Engineering perspective.</i> The test checked for horizontal page overflow in ten views at each width. All twenty checks passed. The selected instruction to call on arrival appeared on Track. The test advanced the simulation three times, reloaded the page and found the expected total in Orders. The test script and screenshots accompany this report.</p>
+<figure><img src="evidence/error.jpg"><figcaption>Fig. 6. An invalid number receives a specific correction below the field. Other delivery details remain in place.</figcaption></figure>
+</article></div><footer>IMPLEMENTATION AND EVALUATION <span>04</span></footer></section>
+<section><header>CS372 &nbsp; / &nbsp; GIKIBITE</header><div class="cols"><article>
+<h2>VII. Usability Testing (continued)</h2>
+<p><i>Participant results.</i> The latest summaries [5] cover three mobile and two desktop sessions. Each person attempted four tasks. All five completed every task without help. P01, P02 and P03 rated the experience 5/5. P04 and P05 gave it 4/5. The mean was 23 ÷ 5 = 4.6/5.</p>
+<p><i>Where people paused.</i> P04 explained, “I looked slightly lower on the screen before seeing the student discount option.” Figure 4 shows why this is worth checking. The student offer sits above the items, while the other promo codes appear in the summary. P02 found the offer but checked the amount again before finishing.</p>
+<figure><img src="evidence/track.jpg"><figcaption>Fig. 7. Track shows the handoff and a View order history link below it. The order number identifies the same purchase in Orders.</figcaption></figure>
+<p><i>Earlier design changes.</i> The earlier records [5] included two assisted attempts and one unsuccessful attempt. The cart now shows the saving beside the total. A phone error appears beside the field, and the sample number gives a quick way to recover. The handoff appears again in Orders.</p>
+<p><i>What the comparison tells us.</i> The earlier records show 17 of 20 independent completions and a mean rating of 3.6/5. The latest records show 20 of 20 and 4.6/5. These are descriptive results from a small sample. Familiarity with the tasks could also affect speed and confidence.</p>
+</article><article>
+<h2>VIII. Conclusion</h2>
+<p>All five people in the latest records found the kitchen, applied the discount, corrected the phone number and located the saved order. The clearest opportunity is to help people check what they paid and find their receipt without searching for a second time.</p>
+<figure><img src="evidence/orders.jpg"><figcaption>Fig. 8. After the simulated delivery and page reload, the new order appears above the example orders.</figcaption></figure>
+<p>The application uses sample prices in Pakistani rupees (PKR), illustrative photographs and simulated arrival times. A real campus service would need prices agreed with kitchens, current opening hours and verified handoff points. The local history belongs to one browser. A shared computer may expose saved addresses, so demonstrations should use fictional details.</p>
+<p>A useful next test would ask customers to state the final amount before confirming, then find their receipt without a hint. That would show whether the proposed changes in Appendix A make these details easier to spot.</p>
+<h2>References</h2>
+<p>[1] CS372, “Semester Project,” <i>Human Computer Interaction &amp; UI Graphics</i>, course handout, pp. 1–3, Dec. 2026.</p>
+<p>[2] GIKIBite, “Campus ordering prototype,” project files <i>index.html</i>, <i>style.css</i> and <i>script.js</i>, Dec. 2026.</p>
+<p>[3] Unsplash, “Food photographs,” image URLs from the supplied prototype, listed in <i>assets/sources.txt</i>.</p>
+<p>[4] GIKIBite, “Browser interaction checks,” <i>check.cjs</i> and <i>evidence/</i>, Dec. 12, 2026.</p>
+<p>[5] “GIKIBite task feedback,” earlier and latest supplied summaries for P01–P05, three mobile and two desktop records per set.</p>
+</article></div><footer>FINDINGS AND LIMITATIONS <span>05</span></footer></section>
+<section><header>CS372 &nbsp; / &nbsp; GIKIBITE</header>
+<h2>Appendix A. Latest usability results</h2>
+<p>Each participant completed all four tasks independently. The times shown are calculated by subtracting six seconds from each recorded task time. Ease was rated once per person on a scale from 1 (difficult) to 5 (easy). Ratings are unchanged [5].</p>
+<center>TABLE I<br>Adjusted task times (seconds) and reported ease ratings</center>
+<table class="results"><tr><th>ID</th><th>Device</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>Total (s)</th><th>Ease</th></tr><tr><td>P01</td><td>Mobile</td><td>9</td><td>18</td><td>24</td><td>5</td><td>56</td><td>5/5</td></tr>
+<tr><td>P02</td><td>Desktop</td><td>8</td><td>20</td><td>23</td><td>6</td><td>57</td><td>5/5</td></tr>
+<tr><td>P03</td><td>Mobile</td><td>6</td><td>16</td><td>22</td><td>4</td><td>48</td><td>5/5</td></tr>
+<tr><td>P04</td><td>Mobile</td><td>11</td><td>23</td><td>28</td><td>7</td><td>69</td><td>4/5</td></tr>
+<tr><td>P05</td><td>Desktop</td><td>10</td><td>19</td><td>25</td><td>8</td><td>62</td><td>4/5</td></tr>
+<tr><th>Mean</th><th></th><th>8.8</th><th>19.2</th><th>24.4</th><th>6.0</th><th>58.4</th><th>4.6/5</th></tr></table>
+<aside><b>20/20 independent completions</b> &nbsp; · &nbsp; 0 assisted &nbsp; · &nbsp; 0 failed &nbsp; · &nbsp; Mean ease <b>4.6/5</b></aside>
+<div class="cols"><article>
+<h2>Adjusted mean time per task</h2><div class="metric"><span>T1 · Find a kitchen</span><div><div style="width:36.07%;background:#285dc4;height:3mm"></div></div><b>8.8 s</b></div><div class="metric"><span>T2 · Apply offer</span><div><div style="width:78.69%;background:#285dc4;height:3mm"></div></div><b>19.2 s</b></div><div class="metric"><span>T3 · Check out</span><div><div style="width:100.00%;background:#285dc4;height:3mm"></div></div><b>24.4 s</b></div><div class="metric"><span>T4 · Find history</span><div><div style="width:24.59%;background:#285dc4;height:3mm"></div></div><b>6.0 s</b></div>
+<figcaption>Fig. 9. Adjusted means for five participants. Bars start at zero. Checkout includes several steps, including an intentional error.</figcaption>
+<h2>How the tasks match GIKIBite</h2>
+<p><b>T1. Find a burger kitchen.</b> Open All Kitchens and read the estimate on Burger Lab’s card. It shows 18–25 minutes. P04 compared two listings before choosing.</p>
+<p><b>T2. Order two identical burgers.</b> Choose Classic Double Smash Burger and press plus once. With standard options, no tip and GIKI20, the total falls from PKR 1,350 to PKR 1,110. P01 checked the total after changing the quantity.</p>
+<p><b>T3. Recover at checkout.</b> Enter “abc”, then correct it to 03005551234. Select Call me on arrival and Cash on Delivery. The call is free. P02 corrected the number on the first try. P05 chose cash first, which the form allows.</p>
+<p><b>T4. Verify the order.</b> Check Handoff on Track. Follow View order history to Orders and match the order number. The saved entry repeats the handoff instruction.</p>
+</article><article>
+<h2>What each participant suggested</h2>
+<p><b>P01 · Mobile · 5/5.</b> The kitchen and delivery window were immediately clear. The phone prompt caused a short pause, but the participant recovered alone and wanted to keep the layout.</p>
+<p><b>P02 · Desktop · 5/5.</b> After a brief scan of the cart, P02 applied the offer and double-checked the price. The current total is bold beside a crossed-out amount. P02 suggested giving the discounted number slightly more weight.</p>
+<p><b>P03 · Mobile · 5/5.</b> “No confusion at all, the steps flowed naturally.” P03 suggested adding a small completion badge. Track currently shows an order number and a status heading. A separate badge could reinforce the final Delivered state.</p>
+<p><b>P04 · Mobile · 4/5.</b> P04 took a moment to find the discount and retyped the phone number once. The request was to move the student option higher in the summary. A possible test is to show GIKI20 first in the summary while keeping the shortcut above the cart items.</p>
+<p><b>P05 · Desktop · 4/5.</b> P05 briefly paused before opening history. A more prominent button in place of the current View order history link could help customers find their receipt immediately after checkout.</p>
+<p><i>Design status.</i> These suggestions describe possible refinements. Figures 4–8 show the current application. The ratings apply to the experience described in the supplied records.</p>
+</article></div><footer>USABILITY RESULTS AND RECOMMENDATIONS <span>06</span></footer></section></html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIKIBite — Online Food Ordering Application</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =======================================================================
+       HEADER & GLOBAL NAVIGATION
+       ======================================================================= -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+          <button type="button" class="nav-btn active" data-nav="home" onclick="navigateTo('home')">
+            Discover
+          </button>
+          <button type="button" class="nav-btn" data-nav="menu" onclick="navigateTo('menu')">
+            Menu
+          </button>
+          
+          <button type="button" class="nav-btn" data-nav="track" onclick="navigateTo('track')">
+            Track
+          </button>
+          <button type="button" class="nav-btn" data-nav="account" onclick="navigateTo('account')">
+            Orders
+          </button>
+        </nav>
+      <button type="button" class="brand-btn" onclick="navigateTo('home')" aria-label="GIKIBite Home">
+        <span>GIKI</span><span>Bite</span>
+      </button>
+      <button type="button" class="btn btn-primary mobile-browse" onclick="browseKitchens()">Kitchens ↓</button>
+      <div class="header-actions">
+        <button type="button" class="address-pill" onclick="openAddressModal()" aria-label="Change delivery address">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/>
+            <circle cx="12" cy="11" r="2.2"/>
+          </svg>
+          <span class="addr-text" id="header-address-text">Campus Hostel Block B, Room 204</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+        <button type="button" id="header-theme-btn" class="theme-toggle-btn" aria-pressed="false" aria-label="Toggle dark mode" onclick="toggleDarkMode()">
+          <span id="header-theme-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span id="header-theme-label">Dark</span>
+        </button>
+        <button type="button" class="nav-btn cart-link" data-nav="cart" onclick="navigateTo('cart')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.5a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.4-1L21 8H7"/></svg>
+            Cart
+            <span class="cart-badge" id="desktop-cart-badge">0</span>
+          </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN CONTENT (7 INTERACTIVE SCREENS)
+       ======================================================================= -->
+  <main id="main-content" class="app-main">
+    <div class="container">
+
+      <!-- SCREEN 1: HOME & RESTAURANT DISCOVERY -->
+      <section id="screen-home" class="screen active" aria-labelledby="home-heading">
+        <section class="showcase" aria-roledescription="carousel" aria-label="Featured burgers from Burger Lab">
+          <h1 id="home-heading">Hungry on campus?</h1>
+          <div class="lineup">
+            <button type="button" class="cycle prev" aria-label="Previous burger" onclick="rotateSpecial(-1)">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+            </button>
+            <div id="specials"></div>
+            <button type="button" class="cycle next" aria-label="Next burger" onclick="rotateSpecial(1)">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+          </div>
+          <div id="special-dots" aria-label="Choose a featured burger" role="group"></div>
+          <div class="special-actions">
+            <button type="button" class="btn btn-primary" id="order-featured" onclick="orderFeatured()">Order now <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></button>
+            <button type="button" class="browse-link" onclick="browseKitchens()">All kitchens <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></button>
+          </div>
+          <span class="sr-only" aria-live="polite" id="featured-announcement"></span>
+        </section>
+
+        <div class="offer-band">
+          <span>20% off orders of PKR 500+ <span class="offer-code">with GIKI20</span></span>
+          <button type="button" onclick="copyPromoCode('GIKI20')">Copy code</button>
+        </div>
+        <div id="kitchen-list" tabindex="-1">
+        <div class="section-header">
+          <div>
+            <h2 id="restaurants-section-title">Campus kitchens</h2>
+            <p class="section-subtitle" id="restaurants-count-label" role="status">Showing 6 restaurants</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="fav-filter-btn" onclick="toggleFavOnlyFilter()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.5-9.2-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.2 12C19 16.5 12 21 12 21Z"/></svg>
+            Saved Only
+          </button>
+        </div>
+
+        <div class="discovery-controls">
+          <div class="search-filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <label for="home-search-input" class="sr-only">Search restaurants or dishes</label>
+              <input id="home-search-input" type="search" placeholder="Search kitchens or dishes…" autocomplete="off" />
+              <button type="button" id="home-search-clear" class="clear-search-btn" aria-label="Clear search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center;">
+              <label for="home-sort-select" class="sr-only">Sort restaurants</label>
+              <select id="home-sort-select" class="form-control" style="min-width:175px;">
+                <option value="recommended">Sort: Recommended</option>
+                <option value="rating">Highest Rated</option>
+                <option value="fastest">Fastest Delivery</option>
+                <option value="fee">Lowest Delivery Fee</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chips-row" id="category-chips" role="group" aria-label="Food Categories"></div>
+        </div>
+
+        <div id="restaurant-grid" class="restaurant-grid"></div>
+        </div>
+        <section class="about-campus" aria-labelledby="about-title">
+          <div class="about-copy">
+            <h2 id="about-title">About<br> GIKIBite</h2>
+            <p>Choose a kitchen and get your meal delivered to your hostel or department. From smash burgers to biryani, compare delivery times and prices before you order.</p>
+            <button type="button" class="btn" onclick="browseKitchens()">Browse kitchens ↑</button>
+          </div>
+          <img src="assets/diner.png" alt="Two burgers with fries and iced coffee on a blue tray" loading="lazy">
+        </section>
+      </section>
+
+      <!-- SCREEN 2: RESTAURANT MENU -->
+      <section id="screen-menu" class="screen" aria-labelledby="menu-rest-name">
+        <div class="breadcrumbs" aria-label="Breadcrumb">
+          <button type="button" class="crumb-link" onclick="navigateTo('home')">Discover</button>
+          <span aria-hidden="true">/</span>
+          <span id="crumb-rest-name">Restaurant Menu</span>
+        </div>
+
+        <div id="menu-hero-container" class="card menu-hero"></div>
+
+        <div class="menu-controls">
+          <div class="chips-row" id="menu-cat-tabs" role="group" aria-label="Menu Categories"></div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <div class="search-box" style="min-width:220px;">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <label for="menu-search-input" class="sr-only">Filter menu items</label>
+              <input id="menu-search-input" type="search" placeholder="Filter dishes..." style="min-height:40px; padding-left:38px;" />
+            </div>
+            <button type="button" class="filter-chip" id="veg-filter-btn" onclick="toggleVegOnly()">Vegetarian Only</button>
+          </div>
+        </div>
+
+        <div id="menu-items-grid" class="menu-grid"></div>
+
+        <div id="floating-cart-bar" class="floating-cart-bar" style="display:none;">
+          <div>
+            <strong id="floating-cart-count">0 items in cart</strong>
+            <span style="opacity:0.82; margin-left:8px;" id="floating-cart-subtotal">PKR 0</span>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="navigateTo('cart')">
+            View Cart &amp; Checkout
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: DISH CUSTOMIZATION -->
+      <section id="screen-customize" class="screen" aria-labelledby="custom-dish-title">
+        <div class="breadcrumbs" aria-label="Breadcrumb">
+          <button type="button" class="crumb-link" onclick="navigateTo('home')">Discover</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="crumb-link" id="custom-crumb-rest" onclick="navigateTo('menu')">Menu</button>
+          <span aria-hidden="true">/</span>
+          <span id="custom-crumb-dish">Customize Dish</span>
+        </div>
+
+        <div class="customize-layout">
+          <div class="card customize-preview" id="customize-preview-pane"></div>
+          <form class="card customize-form-card" id="customize-form" onsubmit="submitCustomization(event)">
+            <div id="customize-options-container"></div>
+
+            <div class="form-group" style="margin-top:14px;">
+              <label for="kitchen-notes" class="form-label">
+                <span>Special Kitchen Instructions (Optional)</span>
+                <span class="field-hint" id="notes-counter">0 / 120</span>
+              </label>
+              <textarea id="kitchen-notes" class="form-control" rows="2" maxlength="120" placeholder="e.g., No pickles, extra napkins, sauce on the side"></textarea>
+            </div>
+
+            <div class="qty-bar">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="font-weight:700;">Quantity</span>
+                <div class="stepper" role="group" aria-label="Dish quantity">
+                  <button type="button" id="custom-qty-minus" onclick="changeCustomQty(-1)" aria-label="Decrease quantity">-</button>
+                  <span id="custom-qty-val" aria-live="polite">1</span>
+                  <button type="button" id="custom-qty-plus" onclick="changeCustomQty(1)" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="custom-submit-btn" style="min-width:220px;">
+                Add to Cart — PKR 0
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: CART & PROMO CODE -->
+      <section id="screen-cart" class="screen" aria-labelledby="cart-heading">
+        <div class="flow-stepper" aria-label="Order Progress">
+          <div class="flow-step current"><span class="flow-num">1</span> Review Cart &amp; Promo</div>
+          <div class="flow-step"><span class="flow-num">2</span> Delivery &amp; Payment</div>
+          <div class="flow-step"><span class="flow-num">3</span> Live Order Tracking</div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h1 id="cart-heading">Your Order Cart</h1>
+            <p class="section-subtitle" id="cart-rest-subtitle">Review your items, adjust quantities, or apply a promo code.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-cart-btn" onclick="clearCartWithConfirm()" style="display:none;">Clear Cart</button>
+        </div>
+
+        <div id="cart-content-area"></div>
+      </section>
+
+      <!-- SCREEN 5: CHECKOUT & PAYMENT -->
+      <section id="screen-checkout" class="screen" aria-labelledby="checkout-heading">
+        <div class="flow-stepper" aria-label="Order Progress">
+          <div class="flow-step done"><span class="flow-num">✓</span> Review Cart &amp; Promo</div>
+          <div class="flow-step current"><span class="flow-num">2</span> Delivery &amp; Payment</div>
+          <div class="flow-step"><span class="flow-num">3</span> Live Order Tracking</div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h1 id="checkout-heading">Checkout &amp; Delivery Details</h1>
+            <p class="section-subtitle">Demo only. Use sample details. No payment or delivery will be made.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('cart')">Back to Cart</button>
+        </div>
+
+        <div class="two-col-layout">
+          <form class="card" style="padding:24px;" id="checkout-form" novalidate onsubmit="placeOrder(event)">
+            <h2 style="font-size:1.2rem; margin-bottom:16px;">1. Contact &amp; Delivery Address</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="co-name" class="form-label">Full Name *</label>
+                <input id="co-name" type="text" class="form-control" value="Ayaan Khan" required />
+                <div class="field-error" id="err-co-name">Please enter your full name (at least 2 characters).</div>
+              </div>
+              <div class="form-group">
+                <label for="co-phone" class="form-label">Mobile Number *</label>
+                <input id="co-phone" aria-describedby="phone-help" type="tel" class="form-control" value="0300-5551234" required placeholder="e.g., 0300-5551234" />
+                <div id="phone-help" class="field-hint">Edit this number directly. Spaces and hyphens are OK.</div>
+                <div class="field-error" role="alert" id="err-co-phone">Invalid number. Enter 10–13 digits, e.g. 03005551234. <button type="button" class="sample-phone" onclick="useSamplePhone()">Use sample number</button></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="co-address" class="form-label">Street Address / Campus Building *</label>
+              <input id="co-address" type="text" class="form-control" required />
+              <div class="field-error" id="err-co-address">Include your building and room (at least 5 characters).</div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="co-dropoff" class="form-label">Drop-off Preference</label>
+                <select id="co-dropoff" aria-describedby="handoff-help" class="form-control">
+                  <option value="Meet at gate / reception">Meet at gate / reception</option>
+                  <option value="Leave at door">Leave at door</option>
+                  <option value="Call me on arrival">Call me on arrival</option>
+                </select>
+                <p class="field-hint" id="handoff-help">No extra fee for a call on arrival.</p>
+              </div>
+              <div class="form-group">
+                <label for="co-schedule" class="form-label">Delivery Time</label>
+                <select id="co-schedule" class="form-control">
+                  <option value="As soon as possible">As soon as possible</option>
+                  <option value="In 45 minutes">In 45 minutes</option>
+                  <option value="In 60 minutes">In 60 minutes</option>
+                </select>
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border-color); margin:18px 0;" />
+
+            <h2 style="font-size:1.2rem; margin-bottom:14px;">2. Payment Method</h2>
+            <div class="pay-method-grid" role="group" aria-label="Payment method">
+              <button type="button" class="pay-tile active" data-pay="card" onclick="selectPaymentMethod('card')">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                Credit / Debit Card
+              </button>
+              <button type="button" class="pay-tile" data-pay="wallet" onclick="selectPaymentMethod('wallet')">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h5"/></svg>
+                Digital Wallet
+              </button>
+              <button type="button" class="pay-tile" data-pay="cod" onclick="selectPaymentMethod('cod')">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                Cash on Delivery
+              </button>
+            </div>
+
+            <div id="card-fields-box">
+              <div class="form-group">
+                <label for="co-card-num" class="form-label">Card Number *</label>
+                <input id="co-card-num" type="text" class="form-control" value="4532 8810 2940 1128" maxlength="19" placeholder="4532 8810 2940 1128" />
+                <div class="field-error" id="err-co-card">Enter a valid 16-digit card number.</div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="co-card-exp" class="form-label">Expiry (MM/YY) *</label>
+                  <input id="co-card-exp" type="text" class="form-control" value="09/28" maxlength="5" placeholder="MM/YY" />
+                  <div class="field-error" id="err-co-exp">Enter a current or future month in MM/YY format.</div>
+                </div>
+                <div class="form-group">
+                  <label for="co-card-cvv" class="form-label">CVV *</label>
+                  <input id="co-card-cvv" type="password" class="form-control" value="412" maxlength="4" placeholder="123" />
+                  <div class="field-error" id="err-co-cvv">Enter 3 or 4 digit security code.</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="wallet-fields-box" style="display:none; margin-bottom:16px;">
+              <div class="pill pill-info" style="padding:10px 14px; border-radius:10px; width:100%;">
+                Instant checkout via linked GIKIPay / SadaPay wallet ending in ••49.
+              </div>
+            </div>
+
+            <div id="cod-fields-box" style="display:none; margin-bottom:16px;">
+              <div class="pill pill-warning" style="padding:10px 14px; border-radius:10px; width:100%;">
+                Please keep exact change ready when the rider arrives.
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border-color); margin:18px 0;" />
+
+            <h2 style="font-size:1.1rem; margin-bottom:10px;">3. Support Your Rider (Tip)</h2>
+            <div class="tip-row" style="margin-bottom:20px;">
+              <button type="button" class="spice-btn" data-tip="0" onclick="selectTip(0)">No tip</button>
+              <button type="button" class="spice-btn active" data-tip="50" onclick="selectTip(50)">PKR 50</button>
+              <button type="button" class="spice-btn" data-tip="100" onclick="selectTip(100)">PKR 100</button>
+              <button type="button" class="spice-btn" data-tip="150" onclick="selectTip(150)">PKR 150</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="place-order-btn">
+              Place Order &amp; Track Live
+            </button>
+          </form>
+
+          <aside class="card" style="padding:22px;" id="checkout-summary-card"></aside>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: LIVE ORDER TRACKING -->
+      <section id="screen-track" class="screen" aria-labelledby="track-heading">
+        <div class="flow-stepper" aria-label="Order Progress">
+          <div class="flow-step done"><span class="flow-num">✓</span> Review Cart &amp; Promo</div>
+          <div class="flow-step done"><span class="flow-num">✓</span> Delivery &amp; Payment</div>
+          <div class="flow-step current"><span class="flow-num">3</span> Live Order Tracking</div>
+        </div>
+
+        <div id="track-content-area"></div>
+      </section>
+
+      <!-- SCREEN 7: ORDER HISTORY & SAVED ADDRESSES -->
+      <section id="screen-account" class="screen" aria-labelledby="account-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="account-heading">My Orders</h1>
+            <p class="section-subtitle">Reorder past favorites in one click or manage your saved delivery addresses.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
+        </div>
+
+        <div class="two-col-layout">
+          <div>
+            <h2 style="font-size:1.25rem; margin-bottom:12px;">Past Orders</h2>
+            <div id="past-orders-list"></div>
+          </div>
+
+          <aside style="display:flex; flex-direction:column; gap:18px;">
+            <div class="card" style="padding:22px;">
+              <h2 style="font-size:1.2rem; margin-bottom:10px;">Saved Delivery Addresses</h2>
+              <div id="saved-addresses-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+              <button type="button" class="btn btn-secondary btn-sm btn-block" onclick="openAddressModal()">Manage / Add Address</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       MOBILE BOTTOM NAVIGATION
+       ======================================================================= -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <div class="mobile-bottom-nav-inner">
+      <button type="button" class="mob-nav-btn active" data-nav="home" onclick="navigateTo('home')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        Discover
+      </button>
+      <button type="button" class="mob-nav-btn" data-nav="menu" onclick="navigateTo('menu')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Menu
+      </button>
+      <button type="button" class="mob-nav-btn" data-nav="cart" onclick="navigateTo('cart')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.5a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.4-1L21 8H7"/></svg>
+        <span class="mob-cart-count" id="mob-cart-badge">0</span>
+        Cart
+      </button>
+      <button type="button" class="mob-nav-btn" data-nav="track" onclick="navigateTo('track')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Track
+      </button>
+      <button type="button" class="mob-nav-btn" data-nav="account" onclick="navigateTo('account')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        Orders
+      </button>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GIKIBite</strong> <span style="opacity:0.78;">• Fast Campus &amp; Local Food Delivery</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="navigateTo('home')">Discover</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="navigateTo('track')">Track Order</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="navigateTo('account')">Orders</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       MODALS & LIVE TOAST REGION
+       ======================================================================= -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Address Modal -->
+  <div id="address-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addr-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="addr-modal-title">Select Delivery Address</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('address-modal')" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-address-options" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+      <form onsubmit="addCustomAddress(event)">
+        <div class="form-group">
+          <label for="new-address-input" class="form-label">Add New Address</label>
+          <div style="display:flex; gap:8px;">
+            <input id="new-address-input" type="text" class="form-control" placeholder="e.g., Library Gate 2, CS Block" required />
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rate Order Modal -->
+  <div id="rate-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rate-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="rate-modal-title">Rate Your Order</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('rate-modal')" aria-label="Close modal">✕</button>
+      </div>
+      <p id="rate-order-label" class="section-subtitle" style="margin-bottom:10px;"></p>
+      <div class="star-row" id="rate-stars-row" role="group" aria-label="Star rating"></div>
+      <div class="form-group">
+        <label for="rate-comment" class="form-label">Feedback (Optional)</label>
+        <textarea id="rate-comment" class="form-control" rows="3" placeholder="How was the food temperature, packaging, and delivery speed?"></textarea>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="submitOrderRating()">Submit Rating</button>
+    </div>
+  </div>
+
+  <!-- Courier Contact Modal -->
+  <div id="courier-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="courier-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="courier-modal-title">Message Your Courier</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('courier-modal')" aria-label="Close modal">✕</button>
+      </div>
+      <div id="courier-chat-log" style="background:var(--bg-muted); padding:14px; border-radius:12px; margin-bottom:14px; max-height:200px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+      <form onsubmit="sendCourierMessage(event)" style="display:flex; gap:8px;">
+        <label for="courier-msg-input" class="sr-only">Message to courier</label>
+        <input id="courier-msg-input" type="text" class="form-control" placeholder="e.g., I am waiting near the main gate" required />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HCI Principles Viva Guide Modal -->
+  <div id="hci-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hci-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="hci-modal-title">HCI Principles Applied in GIKIBite</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('hci-modal')" aria-label="Close modal">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; font-size:0.93rem;">
+        <div class="card" style="padding:12px;">
+          <strong>1. Visibility of System Status (Screens 1–6)</strong>
+          <p class="section-subtitle">Active navigation highlights, live cart item badge, dynamic price updates on the customization button, 3-step checkout progress bar, and 4-stage live order tracker.</p>
+        </div>
+        <div class="card" style="padding:12px;">
+          <strong>2. Error Prevention &amp; Recovery (Screens 3, 4, 5, 6)</strong>
+          <p class="section-subtitle">Disabled decrement button at qty=1, inline form validation on Checkout, allergen warnings, "Undo" button after removing cart items, and order cancellation locked once out for delivery.</p>
+        </div>
+        <div class="card" style="padding:12px;">
+          <strong>3. Recognition Rather Than Recall (Screens 1, 4, 7)</strong>
+          <p class="section-subtitle">Clickable promo offer chips (<code>GIKI20</code>, <code>FREEDEL</code>, <code>SAVE200</code>) in Cart, saved addresses, and 1-click Reorder in Order History.</p>
+        </div>
+        <div class="card" style="padding:12px;">
+          <strong>4. Accessibility &amp; Consistency (All 7 Screens)</strong>
+          <p class="section-subtitle">High-contrast blue controls, keyboard focus outlines, semantic landmarks, labeled touch controls, High-Contrast Dark Mode, Large Text scaling, and Reduced Motion toggle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
